@@ -1,0 +1,21 @@
+# Program structure
+
+- process user input (host, port, stream type, width, height, framerate, seconds, hardware device, bitrate, depth units)
+- init Realsense D400 device (for user input and resulting encoding pipeline)
+- init network and VAAPI encoder with NHVE (for user input and encoding pipeline)
+- start encoding pipeline loop
+- keep getting data from D400 device (seconds)
+- cleanup
+
+# Encoding pipelines
+
+All of the pipelines share the properties:
+- no data processing on the host
+- native format at least on one side, hardware conversion on other
+
+| Pipeline     | D400 formats                      |Vaapi format|  Codec     | Comment |
+|--------------|-----------------------------------|------------|------------|-------------------------|
+|  color       | RS2_FORMAT_YUYV                   | yuyv422    | H.264/HEVC | matching format (same) <br> Realsense native <br> VAAPI hardware conversion |
+|  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | VAAPI native <br> Y matched with Realsense infrared <br> UV plane dummy        |
+|  depth       | RS2_FORMAT_Z16                    | p010le     | HEVC Main10| VAAPI native (10 bit) <br> Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
+|textured depth| RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le     | HEVC Main10| VAAPI native (10 bit) <br> Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV [infrared encoding details](https://github.com/bmegli/hardware-video-streaming/issues/2)    |
