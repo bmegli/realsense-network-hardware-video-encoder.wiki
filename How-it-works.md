@@ -4,7 +4,10 @@
 - init Realsense D400 device (for user input and resulting encoding pipeline)
 - init network and VAAPI encoder with NHVE (for user input and encoding pipeline)
 - start encoding pipeline loop
-- keep getting data from D400 device (seconds)
+- keep (seconds)
+   - getting data from D400 device
+   - hardware encoding
+   - sending through network
 - cleanup
 
 # Encoding pipelines
@@ -13,7 +16,7 @@ All of the pipelines share the properties:
 - no data processing on the host
 - native format at least on one side, hardware conversion on other
 
-| Pipeline     | D400 formats                      |Vaapi format|  Codec     | Comment |
+| Pipeline     | D400 formats                      |VAAPI format|  Codec     | Comment |
 |--------------|-----------------------------------|------------|------------|-------------------------|
 |  color       | RS2_FORMAT_YUYV                   | yuyv422    | H.264/HEVC | matching format (same) <br> Realsense native <br> VAAPI hardware conversion |
 |  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | VAAPI native <br> Y matched with Realsense infrared <br> UV plane dummy        |
