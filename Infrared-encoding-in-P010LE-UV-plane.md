@@ -66,5 +66,16 @@ Summing up:
 - encoder sees every second vertical pixel in U and V which increases required bitrate
 - encoding 2 MSBs of neighbor's value as our additional 2 LSBs increases required bitrate
 
-So much for the theory. In practice the result is visually good and greatly supplements geometrical point cloud data. It's a matter of having or not having the required bandwidth to spare.
+So much for the theory. In practice the result is visually good and greatly supplements geometrical point cloud data:
+- for human perception it is a matter of having or not having the required bandwidth to spare
+- for machine processing one is often only interested in geometric data and texture is a waste of bandwidth
+
+Point cloud only (8 Mb bitrate, no B frames):
+
+![depth_only](https://user-images.githubusercontent.com/9095769/75476886-a918d000-599b-11ea-8667-cb3fd02c2a88.png)
+
+Textured point cloud (8 Mb bitrate, no B frames):
+
+![textured](https://user-images.githubusercontent.com/9095769/75476893-acac5700-599b-11ea-91c0-03266c9135a0.png)
+
 
