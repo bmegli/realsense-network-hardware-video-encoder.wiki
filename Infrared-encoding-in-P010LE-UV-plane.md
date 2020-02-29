@@ -45,3 +45,26 @@ Additionally every even value is missing. To take the right infrared value for m
 //offset the above index by +1 in case of even column
 pc->colors[points] = depth->colors[r/2 * depth->stride + (r % 2) * depth->width  + c + 1 - c % 2];
 ```
+
+# Discussion
+
+Encoding infrared luma information in interleaved UV chroma plane has its price.
+
+Recall that we map directly infrared plane to interleaved UV plane.
+
+By exploiting the P010LE 10 bit (of 16 bits present) we already lose every second horizontal value.
+
+The chroma U and V are interleaved in P010LE UV plane and later encoded separately. As a consequence each encoded image (U and V) has every fourth pixel of original infrared data horizontally. The U and V images will likely be identical or very close. This increases required bitrate. Taking every fourth pixel instead of direct neighbors decreases correlations. This again increases required bitrate. 
+
+Each row of interleaved UV plane encodes two rows of infrared data. As a consequence, from the encoder's point of view, we see every second vertical pixel in CTUs (HEVC analog of H.264 macroblock). This decreases correlations and again increases required bitrate.
+
+Finally, 10 bit encoding considers 8 bits of one infrared value and 2 bits of the second that originally were expected to carry increased precision information. Those 2 bits are MSBs of neighbor's infrared value and statistically speaking come from different distribution. In the worst case this could be seen as adding 2 LSB bits of noise to every value. This again increases required bitrate.
+
+Summing up:
+- encoding nearly identical U and V images separately increases required bitrate
+- encoder sees every fourth horizontal pixel in U and V which increases required bitrate
+- encoder sees every second vertical pixel in U and V which increases required bitrate
+- encoding 2 MSBs of neighbor's value as our additional 2 LSBs increases required bitrate
+
+So much for the theory. In practice the result is visually good and greatly supplements geometrical point cloud data. It's a matter of having or not having the required bandwidth to spare.
+
