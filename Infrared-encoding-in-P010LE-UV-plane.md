@@ -1,6 +1,6 @@
 # Encoding
 
-The Y luminance plane, which is ideal for encoding infrared, is already taken by depth map.
+The Y luminance plane, which is ideal for encoding infrared, is already taken by the depth map.
 
 [P010LE](https://github.com/bmegli/hardware-video-encoder/issues/18#issuecomment-569501602) chroma UV plane is used for encoding infrared greyscale data.
 
