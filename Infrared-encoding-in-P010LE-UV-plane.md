@@ -46,6 +46,10 @@ Additionally every even value is missing. To take the right infrared value for m
 pc->colors[points] = depth->colors[r/2 * depth->stride + (r % 2) * depth->width  + c + 1 - c % 2];
 ```
 
+See [example implementation](https://github.com/bmegli/hardware-depth-unprojector/blob/master/hdu.c#L72) if you are interested. 
+
+You may average the values of neighbors instead. From my quick subjective tests it is not worth the effort.
+
 # Discussion
 
 Encoding infrared luma information in interleaved UV chroma plane has its price.
