@@ -82,4 +82,9 @@ Textured point cloud (8 Mb bitrate, no B frames):
 
 ![textured](https://user-images.githubusercontent.com/9095769/75476893-acac5700-599b-11ea-91c0-03266c9135a0.png)
 
+See also video showing encoding in action:
+
+[![Hardware Accelerated Infrared Textured Point Cloud Streaming](http://img.youtube.com/vi/zVIuvWMz5mU/0.jpg)](https://www.youtube.com/watch?v=zVIuvWMz5mU)
+
+
 
