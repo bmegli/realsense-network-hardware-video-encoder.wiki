@@ -3,21 +3,31 @@
 Hardware dependencies are introduced through [HVE](https://github.com/bmegli/hardware-video-encoder) library.
 HVE currently supports [VAAPI](https://en.wikipedia.org/wiki/Video_Acceleration_API) hardware acceleration.
 
-VAAPI encoding hardware acceleration is supported by:
-- Intel
-- AMD
+See [FFmpeg HWAccelIntro](https://trac.ffmpeg.org/wiki/HWAccelIntro) for acceleration technologies supported by hardware overview.
 
-NVIDIA situation is complex (depends on hardware and nouveau/proprietriary).  From my experience it is possible to get working decoding and not possible to get working encoding through VAAPI.
+For Intel support by generation see [FFmpeg QuickSync](https://trac.ffmpeg.org/wiki/Hardware/QuickSync).
 
-Support for [encoding pipelines](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/How-it-works#encoding-pipelines) depends on:
+For AMD support see [FFmpeg AMD/Mesa](https://trac.ffmpeg.org/wiki/Hardware/VAAPI).
+
+From my experience it is possible to get NVIDIA decoding through VAAPI but not encoding. This works either through VDPAU/VAAPI bridge or directly with nouveau driver.
+
+Support for RNHVE [encoding pipelines](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/How-it-works#encoding-pipelines) may depend on:
 - hardware
 - OS level support
    - drivers (like intel-vaapi-driver, libva-mesa-driver)
-   - libraries (like libva)
+   - libraries (like libva, libmfx)
 - FFmpeg (version, how it was compiled)
 
-## Video
+## Infrared
 
+This is the most common scenario with NV12 pixel format. With H.264 it should work almost everywhere (only Intel KabyLake tested). On Intel HEVC is supported since Skylake.
+
+## Color
+
+Implementation needs yuyv422 pixel format support (4:2:2 chroma sampling).
+
+It works on Ubuntu 18.04 with KabyLake.\
+Problems were experienced in Ubuntu 16.04 with default system configuration (probably drivers/libraries/FFmpeg version).
 
 ## Depth/textured depth
 
