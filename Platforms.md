@@ -1,0 +1,1 @@
+Unix-like dependency is introduced through [MLSP](https://github.com/bmegli/minimal-latency-streaming-protocol) socket use (easily portable).
