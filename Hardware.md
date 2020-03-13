@@ -9,7 +9,7 @@ For Intel support by generation see [FFmpeg QuickSync](https://trac.ffmpeg.org/w
 
 For AMD support see [FFmpeg AMD/Mesa](https://trac.ffmpeg.org/wiki/Hardware/VAAPI).
 
-From my experience it is possible to get NVIDIA decoding through VAAPI but not encoding. This works either through VDPAU/VAAPI bridge or directly with nouveau driver.
+From my experience it is possible to get NVIDIA decoding through VAAPI but not encoding. This works either through VDPAU/VAAPI bridge or directly.
 
 Support for RNHVE [encoding pipelines](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/How-it-works#encoding-pipelines) may depend on:
 - hardware
