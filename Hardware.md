@@ -18,6 +18,8 @@ Support for RNHVE [encoding pipelines](https://github.com/bmegli/realsense-netwo
    - libraries (like libva, libmfx)
 - FFmpeg (version, how it was compiled)
 
+The situation is quite complex, under investigation [now](https://github.com/bmegli/hardware-video-encoder/issues/21).
+
 ## Infrared
 
 This is the most common scenario with NV12 pixel format. With H.264 it should work almost everywhere (only Intel KabyLake tested). On Intel HEVC is supported since Skylake.
