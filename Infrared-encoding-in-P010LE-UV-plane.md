@@ -1,3 +1,11 @@
+# Note
+
+This encoding was replaced with [newer solution](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/How-it-works#encoding-pipelines) (HEVC Main10 depth + HEVC Main ir).
+
+You may still try it out with previous releases:
+- [RNHVE](https://github.com/bmegli/realsense-network-hardware-video-encoder/releases/tag/hardware-accelerated-infrared-textured-point-cloud-streaming) hardware-accelerated-infrared-textured-point-cloud-streaming
+- [UNHVD](https://github.com/bmegli/unity-network-hardware-video-decoder/releases/tag/hardware-accelerated-infrared-textured-point-cloud-streaming) hardware-accelerated-infrared-textured-point-cloud-streaming
+
 # Encoding
 
 The Y luminance plane, which is ideal for encoding infrared, is already taken by the depth map.
