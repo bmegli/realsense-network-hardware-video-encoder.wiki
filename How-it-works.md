@@ -19,7 +19,7 @@ All of the pipelines share the properties:
 | Pipeline     | D400 formats                      |VAAPI format|  Codec     | Comment |
 |--------------|-----------------------------------|------------|------------|-------------------------|
 |  color       | RS2_FORMAT_YUYV                   | yuyv422    | H.264/HEVC | matching format (same) <br> Realsense native <br> VAAPI hardware conversion |
-|  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | VAAPI native <br> Y matched with Realsense infrared <br> UV plane dummy        |
+|  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | VAAPI native <br> Y [infrared encoding details](https://github.com/bmegli/realsense-ir-to-vaapi-h264/wiki/How-it-works#the-encoding) <br> UV plane dummy        |
 |  depth       | RS2_FORMAT_Z16                    | p010le     | HEVC Main10| VAAPI native (10 bit) <br> Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
 |textured depth| RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
 
