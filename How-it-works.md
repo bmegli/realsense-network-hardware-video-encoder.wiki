@@ -14,21 +14,21 @@
 
 # Encoding pipelines
 
-| Pipeline     | D400 formats                      |VAAPI format|  Codec     | Comment |
-|--------------|-----------------------------------|------------|------------|-------------------------|
-|  color       | RS2_FORMAT_YUYV                   | yuyv422    | H.264/HEVC | Matching format <br> Realsense native |
-|  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | Y [infrared encoding details](https://github.com/bmegli/realsense-ir-to-vaapi-h264/wiki/How-it-works#the-encoding) <br> UV plane dummy        |
-|  depth       | RS2_FORMAT_Z16                    | p010le     | HEVC Main10| Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
-| textured depth <br> infrared | RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
-| textured depth <br> color aligned | RS2_FORMAT_Z16 <br> RS2_FORMAT_YUYV | p010le <br> yuyv422 | HEVC Main10 <br> HEVC Main | See depth above <br> See color above |
-| textured depth <br> depth aligned| RS2_FORMAT_Z16 <br> RS2_FORMAT_RGBA8 | p010le <br> rgb0 | HEVC Main10 <br> HEVC Main | See depth above <br> [Matching format](https://github.com/bmegli/realsense-network-hardware-video-encoder/issues/15#issuecomment-639036853) |
+| Pipeline     | Post <br> processing | D400 <br> format |VAAPI <br> format|  Codec     | Comment |
+|--------------|----------------|----------------|-----------------|------------|-------------------------|
+|  color       |  | YUYV | yuyv422    | H.264/HEVC | Matching format <br> Realsense native |
+|  infrared    |  | Y8   | nv12       | H.264/HEVC | Y [infrared encoding](https://github.com/bmegli/realsense-ir-to-vaapi-h264/wiki/How-it-works#the-encoding) <br> UV plane dummy        |
+|  depth       |  | Z16  | p010le     | HEVC Main10| Y [depth encoding](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
+| depth + infrared |  |Z16 <br> Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
+| depth + color <br> color aligned | alignment | Z16 <br> YUYV | p010le <br> yuyv422 | HEVC Main10 <br> HEVC Main | See depth above <br> See color above |
+| depth + color <br> depth aligned| alignment | Z16 <br> RGBA8 | p010le <br> rgb0 | HEVC Main10 <br> HEVC Main | See depth above <br> [Matching format](https://github.com/bmegli/realsense-network-hardware-video-encoder/issues/15#issuecomment-639036853) |
 
 
 # Deprecated pipelines
 
-| Pipeline     | D400 formats                      |VAAPI format|  Codec     | Comment |
-|--------------|-----------------------------------|------------|------------|-------------------------|
-|textured depth| RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le     | HEVC Main10| VAAPI native (10 bit) <br> Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV [infrared encoding details](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/Infrared-encoding-in-P010LE-UV-plane)    |
+| Pipeline     | Post <br> processing | D400 <br> format                      |VAAPI <br> format|  Codec     | Comment |
+|--------------|-------------|----------------------|------------|------------|-------------------------|
+| depth + infrared |    | RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le     | HEVC Main10| Y [depth encoding](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV [infrared encoding](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/Infrared-encoding-in-P010LE-UV-plane)    |
 
 This pipeline was replaced with a newer one.
 You may still try it out with previous releases:
