@@ -19,7 +19,7 @@
 |  color       | RS2_FORMAT_YUYV                   | yuyv422    | H.264/HEVC | Matching format <br> Realsense native |
 |  infrared    | RS2_FORMAT_Y8                     | nv12       | H.264/HEVC | Y [infrared encoding details](https://github.com/bmegli/realsense-ir-to-vaapi-h264/wiki/How-it-works#the-encoding) <br> UV plane dummy        |
 |  depth       | RS2_FORMAT_Z16                    | p010le     | HEVC Main10| Y [depth encoding details](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
-| infrared textured depth | RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
+| textured depth <br> infrared | RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
 | textured depth <br> color aligned | RS2_FORMAT_Z16 <br> RS2_FORMAT_YUYV | p010le <br> yuyv422 | HEVC Main10 <br> HEVC Main | See depth above <br> See color above |
 | textured depth <br> depth aligned| RS2_FORMAT_Z16 <br> RS2_FORMAT_RGBA8 | p010le <br> rgb0 | HEVC Main10 <br> HEVC Main | See depth above <br> [Matching format](https://github.com/bmegli/realsense-network-hardware-video-encoder/issues/15#issuecomment-639036853) |
 
