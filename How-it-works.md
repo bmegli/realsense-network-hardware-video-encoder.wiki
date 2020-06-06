@@ -28,7 +28,7 @@
 
 | Pipeline     | Post <br> processing | D400 <br> format                      |VAAPI <br> format|  Codec     | Comment |
 |--------------|-------------|----------------------|------------|------------|-------------------------|
-| depth + infrared |    | RS2_FORMAT_Z16 <br> RS2_FORMAT_Y8 | p010le     | HEVC Main10| Y [depth encoding](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV [infrared encoding](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/Infrared-encoding-in-P010LE-UV-plane)    |
+| depth + infrared |    | Z16 <br> Y8 | p010le     | HEVC Main10| Y [depth encoding](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV [infrared encoding](https://github.com/bmegli/realsense-network-hardware-video-encoder/wiki/Infrared-encoding-in-P010LE-UV-plane)    |
 
 This pipeline was replaced with a newer one.
 You may still try it out with previous releases:
