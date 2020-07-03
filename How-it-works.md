@@ -23,6 +23,7 @@
 | depth + color <br> color aligned | alignment | Z16 <br> YUYV | p010le <br> yuyv422 | HEVC Main10 <br> HEVC Main | See depth above <br> See color above |
 | depth + color <br> depth aligned| alignment | Z16 <br> RGBA8 | p010le <br> rgb0 | HEVC Main10 <br> HEVC Main | See depth above <br> [Matching format](https://github.com/bmegli/realsense-network-hardware-video-encoder/issues/15#issuecomment-639036853) |
 
+For L515 all depth pipelines perform additional post-processing to simulate depth units and depth clamping.
 
 # Deprecated pipelines
 
