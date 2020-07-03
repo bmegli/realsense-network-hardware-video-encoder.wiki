@@ -6,8 +6,9 @@
 - init network and VAAPI encoder(s) with NHVE (for user input and encoding pipeline)
 - start encoding pipeline loop
 - keep (seconds)
-   - getting data from D400 device
+   - getting data from D400/L515 device
    - aligning streams if necessary
+   - post-processing depth if necessary
    - hardware encoding
    - sending through network
 - cleanup
