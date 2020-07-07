@@ -2,7 +2,7 @@
 
 - process user input
   - host, port, stream type/alignment, widths, heights, framerate, seconds, hardware device, bitrate, depth units
-- init Realsense D400 device (for user input and resulting encoding pipeline)
+- init Realsense device (for user input and resulting encoding pipeline)
 - init network and VAAPI encoder(s) with NHVE (for user input and encoding pipeline)
 - start encoding pipeline loop
 - keep (seconds)
