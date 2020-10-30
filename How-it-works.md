@@ -21,8 +21,11 @@
 |  infrared    |  | Y8   | nv12       | H.264/HEVC | Y [infrared encoding](https://github.com/bmegli/realsense-ir-to-vaapi-h264/wiki/How-it-works#the-encoding) <br> UV plane dummy        |
 |  depth       |  | Z16  | p010le     | HEVC Main10| Y [depth encoding](https://github.com/bmegli/realsense-depth-to-vaapi-hevc10/wiki/How-it-works#the-encoding) <br> UV plane dummy |
 | depth + infrared |  |Z16 <br> Y8 | p010le <br> nv12 | HEVC Main10 <br> HEVC Main | See depth above <br> See infrared above |
+| depth + infrared rgb |  |Z16 <br> UYVY | p010le <br> uyvy422 | HEVC Main10 <br> HEVC Main | See depth above <br> Matching format |
 | depth + color <br> color aligned | alignment | Z16 <br> YUYV | p010le <br> yuyv422 | HEVC Main10 <br> HEVC Main | See depth above <br> See color above |
 | depth + color <br> depth aligned| alignment | Z16 <br> RGBA8 | p010le <br> rgb0 | HEVC Main10 <br> HEVC Main | See depth above <br> [Matching format](https://github.com/bmegli/realsense-network-hardware-video-encoder/issues/15#issuecomment-639036853) |
+
+D415 and D455 have color IR imagers suitable for depth + infrared rgb streaming.
 
 For L515 all depth pipelines perform additional post-processing to simulate depth units and depth clamping.
 
